@@ -1,0 +1,29 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# Generated OCR files
+uploads/*
+outputs/*
+
+# Keep folders
+!uploads/.gitkeep
+!outputs/.gitkeep
+
+# Debug image
+processed_debug.png
