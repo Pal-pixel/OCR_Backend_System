@@ -1,4 +1,3 @@
-import os
 from app.services.ocr_pipeline import OCRPipeline
 from app.services.storage_service import StorageService
 
@@ -8,36 +7,34 @@ class TaskManager:
     @staticmethod
     async def process(file_id: str, input_path: str):
         """
-        Handles full OCR task:
-        1. Run OCR
-        2. Save output text
-        3. Return output path
+        Handles OCR processing:
+        1. Extract text
+        2. Save output file
+        3. Return JSON data
         """
 
         try:
-            # 🔹 Step 1: Run OCR
             result = OCRPipeline.run(input_path)
 
-            # 🔥 DEBUG (VERY IMPORTANT)
-            print("OCR TEXT:", result["text"])
+            text = result.get("text", "").strip()
 
-            # 🔹 Step 2: Ensure text is not empty
-            if not result["text"]:
-                result["text"] = "No text detected in image."
+            if not text:
+                text = "No text detected in image."
 
-            # 🔹 Step 3: Save output file
             output_path = StorageService.save_output(
                 file_id=file_id,
-                text=result["text"]
+                text=text
             )
 
-            # 🔹 Step 4: Return result
             return {
+                "success": True,
                 "file_id": file_id,
-                "output_path": output_path,
-                "confidence": result.get("confidence", 0)
+                "text": text,
+                "confidence": result.get("confidence", 0),
+                "processing_time": result.get("processing_time", 0),
+                "output_path": output_path
             }
 
         except Exception as e:
             print("ERROR in TaskManager:", str(e))
-            raise e
+            raise
