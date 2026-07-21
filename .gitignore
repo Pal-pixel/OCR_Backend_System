@@ -25,5 +25,9 @@ outputs/*
 !uploads/.gitkeep
 !outputs/.gitkeep
 
-# Debug image
+# Logs folder
+logs/*
+!logs/.gitkeep
+
+# Debug images
 processed_debug.png
